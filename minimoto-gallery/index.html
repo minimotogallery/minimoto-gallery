@@ -20,7 +20,7 @@
   <link rel="alternate" hreflang="es" href="./index.html">
   <link rel="alternate" hreflang="en" href="./index-en.html">
   <link rel="alternate" hreflang="zh-CN" href="./index-zh.html">
-</head>
+<link rel="stylesheet" href="./indice.css"><script defer src="./indice.js"></script></head>
 <body>
   <a class="skip-link" href="#exposiciones">Saltar al contenido</a>
   <header class="site-header">
@@ -30,7 +30,7 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button>
     <nav id="primary-nav" class="primary-nav" aria-label="Navegación principal">
       <a href="#exposiciones">Exposiciones</a>
-      <button id="artists-open" type="button">Artistas</button>
+      <button id="artists-open" type="button">Participantes</button>
       <a href="./quienes-somos.html">Acerca</a>
       <a href="https://mail.google.com/mail/u/?authuser=minimoto.studio@gmail.com&view=cm&fs=1&to=minimoto.studio@gmail.com">Contacto</a>
       <button id="index-open" type="button">Archivo</button>
@@ -42,34 +42,29 @@
   <main id="top">
     <section class="hero" id="ahora" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Current exhibition</p>
+        <p class="eyebrow">Exposición · Murcia</p>
         <h1 id="hero-title"><strong>Juan Sánchez</strong><span>Pintura por aspersión</span></h1>
-        <p class="hero-date">30.10.2026 <span>•</span> 20:00</p>
-        <p class="hero-text"><em>Pintura por aspersión</em> continúa la investigación iniciada por Juan Sánchez en <em>Pintura por goteo</em>. Depósito, bomba, conductos, presión, aspersores, sensores, arquitectura y presencia pública forman un circuito que desplaza la pintura desde la superficie hacia el sistema.</p>
+        <p class="hero-date">30.10 — 21.12.2026</p>
+        <p class="hero-text">Al entrar en la sala, el visitante activa un circuito de pintura. Una bomba la impulsa desde el depósito azul hasta los aspersores. Cada visita deja una capa distinta sobre las paredes.</p><p class="mm-credit">Comisariado · Cristina Luna Rodríguez</p>
         <div class="hero-actions">
           <button data-open-project="MM-005" type="button">Ver exposición <span>→</span></button>
           <a href="./prensa-pintura-aspersion.html">Dosier de prensa <span>→</span></a>
         </div>
       </div>
       <figure class="hero-visual">
-        <img src="./assets/juan-sanchez-coat.jpg" alt="Prenda transparente suspendida, imagen de proceso de Pintura por aspersión." fetchpriority="high">
+        <img src="./assets/aspersion-07.svg" alt="Vista frontal del circuito de pintura" fetchpriority="high">
       </figure>
     </section>
 
     <section class="material-strip" aria-label="Materiales y proceso de Pintura por aspersión">
       <figure class="material-image material-image--large">
-        <img src="./assets/juan-sanchez-hose.jpg" alt="Bobina de conducto utilizada en el proceso de Pintura por aspersión." loading="lazy">
+        <img src="./assets/aspersion-02.svg" alt="Depósito azul en el centro del circuito" loading="lazy">
       </figure>
-      <article class="material-copy">
-        <p class="eyebrow">Current exhibition</p>
-        <h2>Juan Sánchez</h2>
-        <h3>Pintura por aspersión</h3>
-        <p>La herramienta se expande hasta convertirse en infraestructura. La pintura circula, se proyecta y atraviesa el espacio antes de alcanzar paredes y suelo.</p>
-        <button data-open-project="MM-005" type="button">Ver más <span>→</span></button>
+      <article class="material-copy"><p class="eyebrow">Registro de sala</p><h2>El circuito</h2><p>En <em>Pintura por goteo</em> la gravedad marcaba el ritmo. Aquí la presión abre el dibujo en el aire. Sobre el muro se acumula el tiempo que el público ha pasado en la sala.</p><button data-open-project="MM-005" type="button">Ver más <span>→</span></button>
       </article>
       <figure class="material-image material-image--small">
-        <img src="./assets/juan-sanchez-fittings.jpg" alt="Conectores del sistema hidráulico de Pintura por aspersión." loading="lazy">
-        <figcaption><strong>Detalles de obra</strong><span>Materiales, proceso, sistema.</span></figcaption>
+        <img src="./assets/aspersion-08.svg" alt="Pintura pulverizada bajo el foco" loading="lazy">
+        <figcaption><strong>Activación</strong><span>MiniMoto Gallery · 2026</span></figcaption>
       </figure>
     </section>
 
@@ -104,16 +99,16 @@
 
     <section class="artists-home" id="artistas" aria-labelledby="artists-home-title">
       <header>
-        <p class="eyebrow">Artists / agents</p>
-        <h2 id="artists-home-title">Artistas</h2>
+        <p class="eyebrow">Créditos por proyecto</p>
+        <h2 id="artists-home-title">Participantes</h2>
         <button data-open-artists type="button">Ver perfiles <span>→</span></button>
       </header>
-      <div class="artist-lines">
-        <button data-open-artists type="button"><span>Juan Sánchez</span><small>Artista</small><b>→</b></button>
-        <button data-open-artists type="button"><span>Andrea Angulo</span><small>Artista</small><b>→</b></button>
-        <button data-open-artists type="button"><span>Jose Casas</span><small>Artista</small><b>→</b></button>
-        <button data-open-artists type="button"><span>Joel Blanco</span><small>Artista</small><b>→</b></button>
-        <button data-open-artists type="button"><span>Cristina Luna Rodríguez</span><small>Comisaria</small><b>→</b></button>
+      <div class="artist-lines"><p class="mm-intro">Este archivo reúne a quienes han participado en exposiciones, residencias y acciones de MiniMoto.</p>
+        <button data-open-artists type="button"><span>Juan Sánchez</span><small>Artista · Pintura por aspersión</small><b>→</b></button>
+        <button data-open-artists type="button"><span>Andrea Angulo</span><small>Artista · Centro Párraga</small><b>→</b></button>
+        <button data-open-artists type="button"><span>Jose Casas</span><small>Artista · Centro Párraga</small><b>→</b></button>
+        <button data-open-artists type="button"><span>Joel Blanco</span><small>Artista · Ejercicios para la unificación</small><b>→</b></button>
+        <button data-open-artists type="button"><span>Cristina Luna Rodríguez</span><small>Comisariado · Pintura por aspersión</small><b>→</b></button>
       </div>
     </section>
 
@@ -181,8 +176,8 @@
   </dialog>
 
   <dialog id="artists-dialog" class="artists-dialog" aria-labelledby="artists-title">
-    <button class="dialog-close" type="button" aria-label="Cerrar artistas">×</button>
-    <header><p class="eyebrow">Artists / agents</p><h2 id="artists-title">Artistas y agentes</h2></header>
+    <button class="dialog-close" type="button" aria-label="× Participantes">×</button>
+    <header><p class="eyebrow">Créditos por proyecto</p><h2 id="artists-title">Participantes</h2></header>
     <div id="artists-list"></div>
   </dialog>
 </body>
