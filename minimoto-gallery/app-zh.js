@@ -8,6 +8,15 @@ const projects = [
     type: "展览 / 装置",
     status: "30.10—21.12.2026 · 30.10 · 20:00 开幕",
     images: [
+      {"src": "./assets/aspersion-02.svg", "alt": "回路中央的蓝色储罐", "caption": "回路中央的蓝色储罐 · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-07.svg", "alt": "颜料回路正面", "caption": "颜料回路正面 · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-05.svg", "alt": "从储罐延伸的管道", "caption": "从储罐延伸的管道 · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-01.svg", "alt": "悬空的板面", "caption": "悬空的板面 · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-03.svg", "alt": "沿展墙铺设的管道", "caption": "沿展墙铺设的管道 · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-04.svg", "alt": "喷头及管道细节", "caption": "喷头及管道细节 · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-06.svg", "alt": "装置旁的雨衣", "caption": "装置旁的雨衣 · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-08.svg", "alt": "聚光灯下的喷雾", "caption": "聚光灯下的喷雾 · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-09.svg", "alt": "墙面上的颜料痕迹", "caption": "墙面上的颜料痕迹 · MiniMoto Gallery, 2026"},
       {
         src: "./assets/juan-sanchez-coat.jpg",
         alt: "透明悬挂服装，《喷洒绘画》的过程图像。",
@@ -28,7 +37,7 @@ const projects = [
       <p><em>喷洒绘画</em>延续 Juan Sánchez 在<em>滴流绘画</em>中开始的研究，把绘画从表面转向一个循环系统。</p>
       <p>储液罐、水泵、管道、压力、喷头、传感器、建筑与观众共同构成同一装置。工具不再只是辅助媒介，而成为绘画基础设施。</p>
       <p>十多年来，Sánchez 通过 DIY、日常工具与隐蔽行为研究绘画的边界。在这件新装置中，空间与观众的激活直接参与作品的物质生成。</p>
-      <blockquote>30.10.2026 · 20:00 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia · 免费入场。</blockquote>
+      <blockquote>30.10 — 21.12.2026 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia</blockquote><p>媒体报道 · <a href="https://murciaplaza.com/murciaplaza/cultura-murcia/murcia-acoge-una-rompedora-instalacion-de-pintura-por-aspersion-un-circuito-vivo-de-creacion-que-se-activa-con-el-publico">Murcia Plaza ↗</a> · <a href="https://noktonmagazine.com/pintura-por-aspersion-de-juan-sanchez-el-arte-suspenso-en-movimiento/amp/">Nokton Magazine ↗</a></p>
       <p>策展：Cristina Luna Rodríguez。</p>
     `,
     tags: ["Juan Sánchez", "绘画", "液压系统", "DIY", "Cristina Luna Rodríguez"],
@@ -616,3 +625,4 @@ renderIndex();
 renderArtists();
 updateTime();
 setInterval(updateTime, 1000);
+
