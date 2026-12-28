@@ -34,9 +34,10 @@ const projects = [
       }
     ],
     body: `
-      <p><em>喷洒绘画</em>延续 Juan Sánchez 在<em>滴流绘画</em>中开始的研究，把绘画从表面转向一个循环系统。</p>
-      <p>储液罐、水泵、管道、压力、喷头、传感器、建筑与观众共同构成同一装置。工具不再只是辅助媒介，而成为绘画基础设施。</p>
-      <p>十多年来，Sánchez 通过 DIY、日常工具与隐蔽行为研究绘画的边界。在这件新装置中，空间与观众的激活直接参与作品的物质生成。</p>
+      <p>在《喷洒绘画》中，Juan Sánchez 交到观众手里的是画布，而非画笔。</p>
+      <p>软管从 La Central Baja 的厂房顶上垂下。有人走进展厅，运动传感器便启动水泵，将水与黑色颜料的混合液从蓝色储液罐送至喷头。还没看见色斑，就先听见了管道的震颤声。</p>
+      <p>观众穿着半透明雨衣，可以手持未绷框的画布走进喷雾。只要把画布稍稍倾斜，或挪动一步，颜料的落点就会改变。在那几秒钟里，画布也成了一道屏障。</p>
+      <p>每一次穿行都留下两份记录。画布上的斑点记下一个人的路线，墙壁与立柱则层层积累了所有越过画布的颜料。展览结束时，每幅画的边界究竟在哪里？</p>
       <blockquote>30.10 — 21.12.2026 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia</blockquote><p>媒体报道 · <a href="https://murciaplaza.com/murciaplaza/cultura-murcia/murcia-acoge-una-rompedora-instalacion-de-pintura-por-aspersion-un-circuito-vivo-de-creacion-que-se-activa-con-el-publico">Murcia Plaza ↗</a> · <a href="https://noktonmagazine.com/pintura-por-aspersion-de-juan-sanchez-el-arte-suspenso-en-movimiento/amp/">Nokton Magazine ↗</a></p>
       <p>策展：Cristina Luna Rodríguez。</p>
     `,
