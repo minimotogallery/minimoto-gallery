@@ -34,9 +34,10 @@ const projects = [
       }
     ],
     body: `
-      <p><em>Pintura por aspersión</em> continúa la investigación iniciada por Juan Sánchez en <em>Pintura por goteo</em> y desplaza la pintura desde la superficie hacia un sistema de circulación.</p>
-      <p>Depósito, bomba, conductos, presión, aspersores, sensores, arquitectura y presencia pública forman parte de un mismo dispositivo. La herramienta deja de ser un medio auxiliar y pasa a comportarse como infraestructura pictórica.</p>
-      <p>Durante más de una década, Sánchez ha investigado los límites de la pintura mediante bricolaje, herramientas cotidianas y comportamientos encubiertos. En esta nueva instalación, el espacio y la activación del público participan materialmente en la producción de la obra.</p>
+      <p>En <em>Pintura por aspersión</em>, Juan Sánchez puso en manos del público el lienzo en lugar del pincel.</p>
+      <p>En la nave de La Central Baja, las mangueras colgaban del techo. Al entrar alguien en la sala, un sensor activaba la bomba. Una mezcla de agua y pigmento negro subía desde el depósito azul hasta los aspersores. Antes de ver la mancha se oía vibrar la tubería.</p>
+      <p>Quien entraba, con un chubasquero translúcido, podía llevar consigo un lienzo sin bastidor. Bastaba inclinar la tela o dar un paso para cambiar la superficie que recibía la descarga. Durante unos segundos, el cuadro hacía también de pantalla.</p>
+      <p>De cada paso quedaban dos registros. En la tela, las salpicaduras de un recorrido concreto. En los muros y las columnas, la suma de lo que había pasado de largo. Al terminar la exposición, ¿dónde acababa cada pintura?</p>
       <blockquote>30.10 — 21.12.2026 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia</blockquote><p>Prensa · <a href="https://murciaplaza.com/murciaplaza/cultura-murcia/murcia-acoge-una-rompedora-instalacion-de-pintura-por-aspersion-un-circuito-vivo-de-creacion-que-se-activa-con-el-publico">Murcia Plaza ↗</a> · <a href="https://noktonmagazine.com/pintura-por-aspersion-de-juan-sanchez-el-arte-suspenso-en-movimiento/amp/">Nokton Magazine ↗</a></p>
       <p>Comisariada por Cristina Luna Rodríguez.</p>
     `,
