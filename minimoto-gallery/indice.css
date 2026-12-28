@@ -56,3 +56,58 @@ html:has(#mm-panel[open]){overflow:hidden}
 #mm-panel:not([data-mode="1"]) .mm-arrow:before{width:85%;height:85%;border-top:2px solid;border-right:2px solid}
 #mm-panel:not([data-mode="1"]) .mm-arrow:after{width:136%;border-top:2px solid;transform-origin:100% 0;transform:rotate(-45deg)}
 #mm-panel:not([data-mode="1"]) .mm-active .mm-arrow:before,#mm-panel:not([data-mode="1"]) .mm-active .mm-arrow:after{color:var(--hot)}
+
+/* Sala de lectura */
+html:has(#project-dialog[open]){overflow:hidden}
+#project-dialog{--gap:clamp(22px,4vw,86px);--hair:#d8d8d5;--paper:#fff;--ink:#181817;position:fixed;inset:0;margin:0;padding:0;width:100%;height:100dvh;max-width:none!important;max-height:none!important;border:none!important;overflow:hidden;box-shadow:none}
+#project-dialog[open]{display:block}
+#project-dialog #dialog-card{display:grid;grid-template-columns:55% minmax(0,1fr);grid-template-rows:auto auto 1fr;height:100%;overflow:auto;overscroll-behavior:contain;border:0;box-shadow:none;scrollbar-color:#bbb transparent}
+#project-dialog .dialog-close,#project-dialog .gallery-arrow,#project-dialog .mm-expand{position:absolute;background:white!important;color:#111!important;border:0;border-radius:50%;box-shadow:none;transform:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;font:24px/1 Arial;transition:background .2s,color .2s}
+#project-dialog button[hidden],#project-dialog .expanded-project-mark{display:none!important}
+#project-dialog .dialog-close{right:14px;top:10px;z-index:10}
+#project-dialog :is(.dialog-close,.gallery-arrow,.mm-expand):hover{background:#161616!important;color:white!important}
+#project-dialog .expanded-project-head{grid-area:1/2;padding:14px 74px 14px var(--gap);min-height:64px;border:0;color:#52524e;font:11px/1.45 'IBM Plex Mono',monospace}
+#project-dialog #dialog-id{color:#181817}
+#dialog-id:before{content:"";display:inline-block;width:7px;height:7px;background:#d72916;border-radius:50%;margin-right:8px}
+#project-dialog .expanded-project-visual{grid-area:1/1/4/2;position:sticky;top:0;height:100dvh;min-height:0;align-self:start;background:#f4f4f1;border:0}
+#project-dialog .expanded-project-figure{height:100%;grid-template-rows:minmax(0,1fr) auto;background:none;padding:26px 26px 0}
+#project-dialog #dialog-image{width:100%;height:100%;object-fit:contain;filter:none;background:none;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+#project-dialog figcaption{color:#242421;background:none;text-transform:none;font:13px/1.4 'Instrument Sans',Arial,sans-serif;min-height:76px;border:0;padding:12px 94px 12px 0;justify-content:start}
+#image-count{white-space:nowrap;font:11px monospace}
+#project-dialog .gallery-arrow{top:auto;bottom:16px;left:auto;right:18px;background:transparent!important}
+#project-dialog .gallery-arrow:hover{background:#111!important}
+#project-dialog .gallery-prev{right:64px}
+#project-dialog .mm-expand{right:16px;top:14px;font-size:21px}
+#project-dialog .expanded-project-title{grid-area:2/2;display:flex;flex-direction:column-reverse;gap:14px;padding:clamp(32px,7vh,110px) var(--gap) 30px;border:0}
+#project-dialog #dialog-title{font:400 clamp(36px,3.8vw,82px)/1.04 'Instrument Sans',Arial,sans-serif!important;letter-spacing:-.05em!important;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+#project-dialog .expanded-project-title p{margin:0;font:500 13px/1.5 'Instrument Sans',Arial,sans-serif;text-transform:none}
+#project-dialog .expanded-project-info{grid-area:3/2;display:flex;flex-direction:column;padding:0 var(--gap) 72px;border:0}
+#project-dialog #dialog-body{padding:0;border:0;font:400 clamp(16px,1.15vw,21px)/1.55 'Instrument Sans',Arial,sans-serif;letter-spacing:-.012em}
+#project-dialog #dialog-body p{font:inherit;margin:0 0 1.15em}
+#project-dialog #dialog-body p:first-child{font:normal clamp(21px,1.65vw,32px)/1.32 Georgia,serif;letter-spacing:-.025em}
+#project-dialog #dialog-body blockquote{font:500 15px/1.5 'Instrument Sans',Arial,sans-serif;letter-spacing:0;border:0;border-top:1px solid var(--hair);margin:24px 0 14px;padding:18px 0 0}
+#project-dialog .expanded-project-aside{padding:0;border:0}
+#project-dialog details{border-block:1px solid var(--hair);margin-top:16px}
+#project-dialog summary{cursor:pointer;list-style:none;padding:18px 0;font:500 17px 'Instrument Sans',Arial,sans-serif}
+#project-dialog summary::-webkit-details-marker{display:none}
+#project-dialog summary:after{content:"+";float:right}
+#project-dialog details[open] summary:after{content:"−"}
+#project-dialog #dialog-tags span{border:none;padding:0;color:#555;text-transform:none}
+#project-dialog .project-professional{border:0;margin:0;padding:0 0 20px}
+#project-dialog .project-professional-actions a{border:none;border-bottom:1px solid var(--hair);padding:14px 0;font:500 14px 'Instrument Sans',sans-serif;text-transform:none}
+
+@media(max-width:850px){
+#project-dialog #dialog-card{display:block}
+#project-dialog .expanded-project-head{padding-left:16px}
+#project-dialog .expanded-project-visual{position:relative;height:55svh}
+#project-dialog .expanded-project-figure{padding:14px 14px 0}
+#project-dialog figcaption{font-size:11px;gap:8px}
+#project-dialog .expanded-project-title{padding-top:24px;padding-bottom:22px}
+}
+#project-dialog.zoom #dialog-card{display:block;overflow:hidden}
+#project-dialog.zoom #dialog-card>:not(.expanded-project-visual){display:none}
+#project-dialog.zoom .expanded-project-visual{height:100dvh;background:#101010;position:relative}
+#project-dialog.zoom #dialog-image{cursor:zoom-out}
+#project-dialog.zoom figcaption,#project-dialog.zoom .gallery-arrow{color:white!important}
+#project-dialog.zoom .mm-expand{display:none}
+@media(prefers-reduced-motion:no-preference){#project-dialog[open]{animation:mmRead .34s ease-out}@keyframes mmRead{from{opacity:0;transform:translateY(12px)}}}

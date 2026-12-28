@@ -88,3 +88,30 @@
  },true))
  document.documentElement.classList.add('mm-ready')
 })()
+
+;(()=>{
+ const d=document.querySelector('#project-dialog')
+ if(!d)return
+ const q=s=>d.querySelector(s),card=q('#dialog-card'),im=q('#dialog-image'),aside=q('.expanded-project-aside'),lang=document.documentElement.lang.slice(0,2)
+ const labels=({es:['Ficha y documentación','Ampliar imagen','Cerrar proyecto'],en:['Details and documentation','Enlarge image','Close project'],zh:['作品资料','放大图片','关闭项目']})[lang]
+ const details=document.createElement('details'),summary=document.createElement('summary')
+ summary.textContent=labels[0];aside.before(details);details.append(summary,aside)
+ const b=document.createElement('button');b.type='button';b.className='mm-expand';b.textContent='⤢';b.setAttribute('aria-label',labels[1]);q('.expanded-project-visual').append(b)
+ const close=q('.dialog-close')
+ let y=0,x=0,t=0
+ function zoom(on){
+ if(on)y=card.scrollTop
+ d.classList.toggle('zoom',on);card.scrollTop=on?0:y
+ close.setAttribute('aria-label',on?({es:'Volver a la ficha',en:'Back to project',zh:'返回作品'})[lang]:labels[2])
+ if(d.open)(on?close:b).focus({preventScroll:true})
+ }
+ b.onclick=()=>zoom(true)
+ im.onclick=()=>zoom(!d.classList.contains('zoom'))
+ const back=e=>{if(d.classList.contains('zoom')){e.preventDefault();e.stopImmediatePropagation();zoom(false)}}
+ close.addEventListener('click',back,true)
+ d.addEventListener('cancel',back)
+ d.addEventListener('close',()=>{details.open=false;zoom(false);card.scrollTop=0})
+ q('#image-count').setAttribute('aria-live','polite')
+ im.addEventListener('touchstart',e=>{x=e.touches[0].clientX;t=e.touches[0].clientY},{passive:true})
+ im.addEventListener('touchend',e=>{const p=e.changedTouches[0],dx=p.clientX-x;if(Math.abs(dx)>Math.max(55,Math.abs(p.clientY-t)))q(dx<0?'.gallery-next':'.gallery-prev').click()},{passive:true})
+})()
