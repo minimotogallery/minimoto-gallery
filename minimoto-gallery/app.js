@@ -8,6 +8,15 @@ const projects = [
     type: "Exposición / instalación",
     status: "30.10—21.12.2026 · apertura 30.10 · 20:00",
     images: [
+      {"src": "./assets/aspersion-02.svg", "alt": "Depósito azul en el centro del circuito", "caption": "Depósito azul en el centro del circuito · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-07.svg", "alt": "Vista frontal del circuito de pintura", "caption": "Vista frontal del circuito de pintura · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-05.svg", "alt": "Recorrido de las tuberías desde el depósito", "caption": "Recorrido de las tuberías desde el depósito · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-01.svg", "alt": "Panel suspendido sobre el suelo", "caption": "Panel suspendido sobre el suelo · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-03.svg", "alt": "Conductos y pared de la sala", "caption": "Conductos y pared de la sala · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-04.svg", "alt": "Detalle del aspersor y la tubería", "caption": "Detalle del aspersor y la tubería · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-06.svg", "alt": "Chubasquero junto a la instalación", "caption": "Chubasquero junto a la instalación · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-08.svg", "alt": "Pintura pulverizada bajo el foco", "caption": "Pintura pulverizada bajo el foco · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-09.svg", "alt": "Huellas de pintura en la pared", "caption": "Huellas de pintura en la pared · MiniMoto Gallery, 2026"},
       {
         src: "./assets/juan-sanchez-coat.jpg",
         alt: "Prenda transparente suspendida, imagen de proceso de Pintura por aspersión.",
@@ -28,7 +37,7 @@ const projects = [
       <p><em>Pintura por aspersión</em> continúa la investigación iniciada por Juan Sánchez en <em>Pintura por goteo</em> y desplaza la pintura desde la superficie hacia un sistema de circulación.</p>
       <p>Depósito, bomba, conductos, presión, aspersores, sensores, arquitectura y presencia pública forman parte de un mismo dispositivo. La herramienta deja de ser un medio auxiliar y pasa a comportarse como infraestructura pictórica.</p>
       <p>Durante más de una década, Sánchez ha investigado los límites de la pintura mediante bricolaje, herramientas cotidianas y comportamientos encubiertos. En esta nueva instalación, el espacio y la activación del público participan materialmente en la producción de la obra.</p>
-      <blockquote>30.10.2026 · 20:00 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia · entrada libre.</blockquote>
+      <blockquote>30.10 — 21.12.2026 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia</blockquote><p>Prensa · <a href="https://murciaplaza.com/murciaplaza/cultura-murcia/murcia-acoge-una-rompedora-instalacion-de-pintura-por-aspersion-un-circuito-vivo-de-creacion-que-se-activa-con-el-publico">Murcia Plaza ↗</a> · <a href="https://noktonmagazine.com/pintura-por-aspersion-de-juan-sanchez-el-arte-suspenso-en-movimiento/amp/">Nokton Magazine ↗</a></p>
       <p>Comisariada por Cristina Luna Rodríguez.</p>
     `,
     tags: ["Juan Sánchez", "Pintura", "Sistema hidráulico", "Bricolaje", "Cristina Luna Rodríguez"],
@@ -616,3 +625,4 @@ renderIndex();
 renderArtists();
 updateTime();
 setInterval(updateTime, 1000);
+
