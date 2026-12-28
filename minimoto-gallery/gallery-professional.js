@@ -11,7 +11,7 @@
       pressDossier: "Dosier de prensa ↗",
       availability: "Consultar obra y disponibilidad ↗",
       artistInfo: "Solicitar información ↗",
-      rosterIntro: "Prácticas acompañadas, artistas y agentes que construyen el dispositivo de MiniMoto.",
+      participantsIntro: "Este archivo reúne a quienes han participado en exposiciones, residencias y acciones de MiniMoto. Cada perfil recoge una colaboración concreta y no implica representación exclusiva.",
       projectPrefix: "Proyecto"
     },
     en: {
@@ -21,7 +21,7 @@
       pressDossier: "Press dossier ↗",
       availability: "Ask about works and availability ↗",
       artistInfo: "Request information ↗",
-      rosterIntro: "Accompanied practices, artists and agents who construct the MiniMoto device.",
+      participantsIntro: "This archive brings together people who have taken part in MiniMoto exhibitions, residencies and events. Each profile documents a specific collaboration and does not imply exclusive representation.",
       projectPrefix: "Project"
     },
     zh: {
@@ -31,7 +31,7 @@
       pressDossier: "媒体资料 ↗",
       availability: "咨询作品与可获得性 ↗",
       artistInfo: "索取相关信息 ↗",
-      rosterIntro: "由 MiniMoto 陪伴的实践、艺术家与共同建构这一装置的协作者。",
+      participantsIntro: "这里记录了参与 MiniMoto 展览、驻留和现场活动的人员。每份简介对应具体的合作项目，并不意味着独家代理关系。",
       projectPrefix: "项目"
     }
   }[lang];
@@ -178,7 +178,7 @@
       {
         name: "Andrea Angulo",
         role: "Artista",
-        relation: "Práctica acompañada",
+        relation: "MM-001 · Centro Párraga",
         bio: "Trabaja con objetos cotidianos, materiales fabricados en masa, agua y desplazamientos de uso para producir situaciones de extrañamiento.",
         focus: ["objeto", "agua", "escultura", "extrañamiento"],
         projects: ["MM-001", "MM-001/A"]
@@ -186,7 +186,7 @@
       {
         name: "Jose Casas",
         role: "Artista",
-        relation: "Práctica acompañada",
+        relation: "MM-001 · Centro Párraga",
         bio: "Desarrolla una pintura instalativa atravesada por el paisaje, las telas encontradas y la transformación material del espacio.",
         focus: ["pintura", "paisaje", "materialidad", "instalación"],
         projects: ["MM-001", "MM-001/B"]
@@ -194,7 +194,7 @@
       {
         name: "Joel Blanco",
         role: "Artista",
-        relation: "Proyecto en producción",
+        relation: "MM-002 · Ejercicios para la unificación",
         bio: "Investiga la masculinidad, las micromitologías digitales y la construcción de épicas domésticas mediante objetos, activaciones y dispositivos expositivos.",
         focus: ["masculinidad", "activación", "dormitorio", "bienes digitales"],
         projects: ["MM-002"]
@@ -228,7 +228,7 @@
       {
         name: "Andrea Angulo",
         role: "Artist",
-        relation: "Accompanied practice",
+        relation: "MM-001 · Centro Párraga",
         bio: "She works with everyday objects, mass-produced materials, water and displaced uses to create situations of estrangement.",
         focus: ["object", "water", "sculpture", "estrangement"],
         projects: ["MM-001", "MM-001/A"]
@@ -236,7 +236,7 @@
       {
         name: "Jose Casas",
         role: "Artist",
-        relation: "Accompanied practice",
+        relation: "MM-001 · Centro Párraga",
         bio: "He develops an installation-based painting practice shaped by landscape, found fabrics and the material transformation of space.",
         focus: ["painting", "landscape", "materiality", "installation"],
         projects: ["MM-001", "MM-001/B"]
@@ -244,7 +244,7 @@
       {
         name: "Joel Blanco",
         role: "Artist",
-        relation: "Project in production",
+        relation: "MM-002 · Exercises for Unification",
         bio: "He investigates masculinity, digital micromythologies and domestic epics through objects, activations and exhibition devices.",
         focus: ["masculinity", "activation", "bedroom", "digital assets"],
         projects: ["MM-002"]
@@ -278,7 +278,7 @@
       {
         name: "Andrea Angulo",
         role: "艺术家",
-        relation: "陪伴中的实践",
+        relation: "MM-001 · Centro Párraga",
         bio: "她以日常物件、批量生产材料、水与用途位移，构成产生陌生感的情境。",
         focus: ["物件", "水", "雕塑", "陌生化"],
         projects: ["MM-001", "MM-001/A"]
@@ -286,7 +286,7 @@
       {
         name: "Jose Casas",
         role: "艺术家",
-        relation: "陪伴中的实践",
+        relation: "MM-001 · Centro Párraga",
         bio: "他的装置性绘画围绕景观、拾得织物与空间的物质转化展开。",
         focus: ["绘画", "景观", "物质性", "装置"],
         projects: ["MM-001", "MM-001/B"]
@@ -294,7 +294,7 @@
       {
         name: "Joel Blanco",
         role: "艺术家",
-        relation: "制作中的项目",
+        relation: "MM-002 · 统一练习",
         bio: "他通过物件、激活行动与展览装置，研究男性气质、数字微型神话与家庭内部的史诗想象。",
         focus: ["男性气质", "激活行动", "卧室", "数字资产"],
         projects: ["MM-002"]
@@ -417,7 +417,7 @@
 
     const intro = document.createElement("p");
     intro.className = "artists-professional-intro";
-    intro.textContent = copy.rosterIntro;
+    intro.textContent = copy.participantsIntro;
     root.append(intro);
 
     artists.forEach((artist, index) => {
@@ -455,7 +455,14 @@
 
   function setupArtistOpeners() {
     document.querySelectorAll("[data-open-artists]").forEach(button => {
-      button.addEventListener("click", () => document.querySelector("#artists-dialog")?.showModal());
+      button.addEventListener("click", () => {
+        const dialog = document.querySelector("#artists-dialog");
+        const name = button.querySelector("span")?.textContent;
+        const entry = [...dialog.querySelectorAll("article")].find(el => el.querySelector("h3")?.textContent === name);
+        dialog.showModal();
+        if (entry) entry.scrollIntoView({block:"start"});
+        else dialog.scrollTop = 0;
+      });
     });
   }
 
@@ -469,3 +476,4 @@
 
   init();
 })();
+
