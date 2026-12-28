@@ -34,9 +34,10 @@ const projects = [
       }
     ],
     body: `
-      <p><em>Spray Painting</em> continues Juan Sánchez’s research from <em>Drip Painting</em>, shifting painting from the surface towards a system of circulation.</p>
-      <p>Tank, pump, pipes, pressure, sprinklers, sensors, architecture and public presence form a single device. The tool stops being auxiliary and becomes pictorial infrastructure.</p>
-      <p>For more than a decade, Sánchez has investigated the limits of painting through DIY methods, everyday tools and covert behaviours. In this installation, space and public activation participate materially in the production of the work.</p>
+      <p>In <em>Spray Painting</em>, Juan Sánchez handed visitors the canvas instead of the brush.</p>
+      <p>Hoses hung from the ceiling of La Central Baja. As someone entered the room, a motion sensor switched on a pump. Water mixed with black pigment travelled from a blue tank to the sprinklers. You could hear the pipes vibrate before you saw the first mark.</p>
+      <p>Wearing a translucent raincoat, a visitor could carry an unstretched canvas through the spray. Tilting the fabric or taking a step changed which surface caught the pigment. For a few seconds, the painting doubled as a screen.</p>
+      <p>Each passage left two records. The canvas bore the splashes of one particular route. The walls and columns accumulated everything that got past. By the end of the exhibition, where did each painting end?</p>
       <blockquote>30.10 — 21.12.2026 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia</blockquote><p>Press · <a href="https://murciaplaza.com/murciaplaza/cultura-murcia/murcia-acoge-una-rompedora-instalacion-de-pintura-por-aspersion-un-circuito-vivo-de-creacion-que-se-activa-con-el-publico">Murcia Plaza ↗</a> · <a href="https://noktonmagazine.com/pintura-por-aspersion-de-juan-sanchez-el-arte-suspenso-en-movimiento/amp/">Nokton Magazine ↗</a></p>
       <p>Curated by Cristina Luna Rodríguez.</p>
     `,
