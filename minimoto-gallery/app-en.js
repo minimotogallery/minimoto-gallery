@@ -8,6 +8,15 @@ const projects = [
     type: "Exhibition / installation",
     status: "30.10—21.12.2026 · opening 30.10 · 20:00",
     images: [
+      {"src": "./assets/aspersion-02.svg", "alt": "Blue tank at the centre of the circuit", "caption": "Blue tank at the centre of the circuit · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-07.svg", "alt": "Front view of the paint circuit", "caption": "Front view of the paint circuit · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-05.svg", "alt": "Pipes leading from the tank", "caption": "Pipes leading from the tank · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-01.svg", "alt": "Panel suspended above the floor", "caption": "Panel suspended above the floor · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-03.svg", "alt": "Pipes along the gallery wall", "caption": "Pipes along the gallery wall · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-04.svg", "alt": "Sprinkler and pipe detail", "caption": "Sprinkler and pipe detail · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-06.svg", "alt": "Raincoat beside the installation", "caption": "Raincoat beside the installation · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-08.svg", "alt": "Spray caught in the spotlight", "caption": "Spray caught in the spotlight · MiniMoto Gallery, 2026"},
+      {"src": "./assets/aspersion-09.svg", "alt": "Traces of paint on the wall", "caption": "Traces of paint on the wall · MiniMoto Gallery, 2026"},
       {
         src: "./assets/juan-sanchez-coat.jpg",
         alt: "Transparent suspended garment, process image for Spray Painting.",
@@ -28,7 +37,7 @@ const projects = [
       <p><em>Spray Painting</em> continues Juan Sánchez’s research from <em>Drip Painting</em>, shifting painting from the surface towards a system of circulation.</p>
       <p>Tank, pump, pipes, pressure, sprinklers, sensors, architecture and public presence form a single device. The tool stops being auxiliary and becomes pictorial infrastructure.</p>
       <p>For more than a decade, Sánchez has investigated the limits of painting through DIY methods, everyday tools and covert behaviours. In this installation, space and public activation participate materially in the production of the work.</p>
-      <blockquote>30.10.2026 · 20:00 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia · free entry.</blockquote>
+      <blockquote>30.10 — 21.12.2026 · MiniMoto Gallery / La Central Baja · C/ Pinatar 3, Murcia</blockquote><p>Press · <a href="https://murciaplaza.com/murciaplaza/cultura-murcia/murcia-acoge-una-rompedora-instalacion-de-pintura-por-aspersion-un-circuito-vivo-de-creacion-que-se-activa-con-el-publico">Murcia Plaza ↗</a> · <a href="https://noktonmagazine.com/pintura-por-aspersion-de-juan-sanchez-el-arte-suspenso-en-movimiento/amp/">Nokton Magazine ↗</a></p>
       <p>Curated by Cristina Luna Rodríguez.</p>
     `,
     tags: ["Juan Sánchez", "Painting", "Hydraulic system", "DIY", "Cristina Luna Rodríguez"],
@@ -616,3 +625,4 @@ renderIndex();
 renderArtists();
 updateTime();
 setInterval(updateTime, 1000);
+
