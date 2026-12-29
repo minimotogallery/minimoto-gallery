@@ -173,6 +173,80 @@
     }
   }[lang];
 
+  // MiniEXPANDEDMind — Pabellón 1, Murcia
+  const [artist,type,opening,context,ending,curated,production,biennale,documentation,views] = {
+  "es": [
+    "Exposición colectiva",
+    "Arte digital",
+    "¿Dónde termina el cuerpo cuando entra en una pantalla? En el Pabellón 1, dos monitores suspendidos a distinta altura obligaban a levantar y bajar la mirada. Al fondo, otra imagen se extendía por el suelo en forma de reflejo. Para pasar de una a otra había que caminar.",
+    "MiniEXPANDEDMind reunió a diez artistas en torno a la experiencia de habitar internet. El texto de sala recuperaba la aspereza de los primeros blogs, los cables a la vista y la espera frente a una barra de carga. ¿Qué perdemos cuando la interfaz se vuelve tan fluida que dejamos de percibirla?",
+    "En la nave, cada pantalla tenía un reverso. Al rodearla, la imagen desaparecía y quedaban a la vista los soportes que la mantenían en el aire.",
+    "Comisariado",
+    "Producción",
+    "Proyecto seleccionado para The Wrong Biennale",
+    "Texto e imágenes de sala disponibles bajo consulta.",
+    [
+      "Dos monitores suspendidos a distinta altura",
+      "Proyección al fondo de la nave",
+      "Instalación entre cajas y pantalla",
+      "Reflejo naranja sobre el suelo del pabellón",
+      "Texto de sala iluminado desde el suelo"
+    ]
+  ],
+  "en": [
+    "Group exhibition",
+    "Digital art",
+    "Where does the body end when it enters a screen? In Pavilion 1, two monitors suspended at different heights drew the gaze up and down. Further back, another image spread across the floor as a reflection. Moving between them meant walking.",
+    "MiniEXPANDEDMind brought ten artists together to explore what it means to inhabit the internet. The wall text recalled the rough edges of early blogs, exposed cables and the wait for a progress bar to fill. What do we lose when an interface becomes so seamless that we stop noticing it?",
+    "In the hall, every screen had a back. Walk around it and the image disappeared, revealing the structure that held it in the air.",
+    "Curated by",
+    "Production",
+    "Selected for The Wrong Biennale",
+    "Exhibition text and installation views available on request.",
+    [
+      "Two monitors suspended at different heights",
+      "Projection at the far end of the hall",
+      "Installation with boxes and a screen",
+      "Orange reflection on the pavilion floor",
+      "Exhibition text lit from below"
+    ]
+  ],
+  "zh": [
+    "群展",
+    "数字艺术",
+    "当身体进入屏幕，它的边界在哪里？在一号展馆，两台悬挂高度不同的显示器让观众的视线随之上下移动。远处，另一幅影像倒映在地面上。从一幅影像到另一幅，需要走过去。",
+    "MiniEXPANDEDMind 汇集了十位艺术家，共同探讨栖居于互联网的体验。展览前言回顾了早期博客的粗粝质感、裸露的线缆和等待进度条走完的时刻。当界面流畅得让人忘记它的存在时，我们失去了什么？",
+    "展厅里的每一块屏幕都有背面。绕到背后，影像消失了，映入眼帘的是将屏幕悬在空中的支架。",
+    "策展",
+    "制作",
+    "入选 The Wrong Biennale",
+    "展览文本及现场照片可按需索取。",
+    [
+      "高低错落的两台显示器",
+      "展厅尽头的投影",
+      "箱子和屏幕组成的装置",
+      "展馆地面上的橙色倒影",
+      "由下方照亮的展览前言"
+    ]
+  ]
+}[lang];
+  const venue = "Pabellón 1 · Cuartel de Artillería · Murcia";
+  const mind = {
+    id:"MM-006", group:"expanded-mind", title:"MiniEXPANDEDMind", artist, type,
+    year:"2024", status:"29.02 — 22.03.2024",
+    images:[8,29,40,18,0].map((n,i)=>({
+      src:"./assets/mind-"+n+".svg",alt:views[i],caption:views[i]+" · Murcia, 2024"
+    })),
+    tags:[type,"The Wrong Biennale","Murcia"],
+    body:"<p>"+opening+"</p><p>"+context+"</p><p>"+ending+"</p><p><a href='https://lacarcelvieja.es/2024/02/28/murcia-capital-del-arte-digital-miniexpandedmind-transforma-el-cuartel-de-artilleria-en-un-oasis-de-innovacion/' target='_blank' rel='noopener'>La Cárcel Vieja ↗</a></p>",
+    x:"38%", y:"42%", w:"21vw", maxW:340, ratio:"2 / 3", rotation:"-1deg", mobileRotation:"0deg", shape:"", mark:"MM-006"
+  };
+  categories[mind.id]="exhibitions";
+  information[mind.id]={circulation:[mind.status,venue,curated+" · Paloma Hurtado & Diego Lobenal",production+" · MiniMoto & Cuartel de Artillería",biennale],documentation};
+  projects.push(mind);
+  projectLayer.append(createProjectCard(mind,projects.length-1));
+  renderIndex();
+
   const artists = {
     es: [
       {
