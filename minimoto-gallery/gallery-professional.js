@@ -441,6 +441,168 @@
     ]
   }[lang];
 
+  const L=(es,en,zh)=>({es,en,zh})[lang];
+  const local=s=>L(...s.split('|'));
+  const credits=[
+  [
+    "Gala Bannana",
+    "MM-006",
+    "Arte y diseño|Art and design|艺术与设计",
+    "Una emoción cotidiana tiene volumen, duración y temperatura. ¿Cuánto de ella cabe en una pantalla? Gala ensaya esa traducción entre diseño y materia.|How much of a feeling fits on a screen? Gala tests what happens to the weight and duration of everyday emotions as they pass between design and matter.|一种日常情绪有重量、温度和持续时间。屏幕能容纳其中多少？Gala 在设计与实物之间尝试这种转译。",
+    "https://www.instagram.com/miniexpmind/p/C3yKHGoI3_Y/"
+  ],
+  [
+    "Sima Kim",
+    "MM-006",
+    "Arte multimedia|Multimedia art|多媒体艺术",
+    "De la música a los videojuegos y la escultura, Sima Kim trabaja con una posibilidad: que la tecnología nos permita ensayar sentidos que aún no tenemos.|Through music, games and sculpture, Sima Kim tests whether technology might let us rehearse senses we do not yet have.|Sima Kim 通过音乐、游戏与雕塑，探索技术能否让人预先体验尚未拥有的感官。",
+    "https://www.instagram.com/miniexpmind/p/C3yJmMVIhcm/"
+  ],
+  [
+    "Lena Kuzmich",
+    "MM-006",
+    "Imagen digital|Digital imaging|数字影像",
+    "El cansancio también puede ser una propiedad de la imagen. Kuzmich cruza archivos científicos y cultura de internet para pensar la sobrecarga que comparten cuerpos y máquinas.|Can an image get tired? Kuzmich draws on scientific archives and internet culture to think about the overload bodies and machines share.|图像也会疲惫吗？Kuzmich 将科学档案与网络文化并置，思考身体与机器共同承受的过载。",
+    "https://www.instagram.com/miniexpmind/p/C3yJBdsI7l5/"
+  ],
+  [
+    "Danny Choi",
+    "MM-006",
+    "Vídeo y sonido|Video and sound|录像与声音",
+    "Choi lleva la relación entre lo que vemos y lo que oímos hasta el colapso. Cuando una señal deja de confirmar a la otra, ¿a cuál creemos?|Choi pushes the relationship between sight and sound to breaking point. When one signal stops confirming the other, which do we trust?|Choi 将视听关系推向临界点。当两种信号无法相互印证，我们相信哪一种？",
+    "https://www.instagram.com/miniexpmind/p/C3qfeo1NAhE/"
+  ],
+  [
+    "Andreas Palfinger",
+    "MM-006",
+    "Arquitectura digital|Digital architecture|数字建筑",
+    "Palfinger aborda el vacío como un problema de escala corporal. En sus entornos digitales, la arquitectura también puede crecer y cambiar de forma.|Palfinger approaches empty space at the scale of the body. In his digital environments, architecture too can grow and change shape.|Palfinger 以身体为尺度研究空隙。在他的数字环境中，建筑也能生长和变形。",
+    "https://www.instagram.com/miniexpmind/p/C3qd7cytqrE/"
+  ],
+  [
+    "Melle Nieling",
+    "MM-006",
+    "Vídeo e instalación|Video and installation|录像与装置",
+    "¿Por qué confiamos en una interfaz antes de saber quién está detrás? Nieling toma prestados los códigos visuales de las empresas para poner a prueba esa confianza.|Why trust an interface before knowing who is behind it? Nieling borrows corporate visual codes to put that trust to the test.|为何在认识界面背后的人之前就信任它？Nieling 借用企业视觉语言来检验这种信任。",
+    "https://www.instagram.com/miniexpmind/p/C3qazF7NWOv/"
+  ],
+  [
+    "Jo Ahyung",
+    "MM-006",
+    "Videoarte|Video art|录像艺术",
+    "Desde Seúl, Jo Ahyung se sirve del humor de internet para dar una segunda vida a preguntas existenciales. Forma parte de HEAVYMETALKOREA.|Based in Seoul, Jo Ahyung gives existential questions a second life through internet humour. A member of HEAVYMETALKOREA.|来自首尔的 Jo Ahyung 借网络幽默重新提出存在的问题，也是 HEAVYMETALKOREA 的成员。",
+    "https://www.instagram.com/miniexpmind/p/C3lU9OVN0sg/"
+  ],
+  [
+    "Cymoonv",
+    "MM-006",
+    "Arte digital|Digital art|数字艺术",
+    "Simone García trabaja como Cymoonv. En sus ficciones digitales, cambiar de forma o de género abre otras maneras de reconocerse en un cuerpo.|Simone García works as Cymoonv. In these digital fictions, changes of shape or gender open up other ways of recognising oneself in a body.|Simone García 以 Cymoonv 为名创作。在这些数字虚构中，形态与性别的变化开启了认识自身的其他方式。",
+    "https://www.instagram.com/miniexpmind/p/C3lUy_wt30a/"
+  ],
+  [
+    "Ru Kim",
+    "MM-006",
+    "Performance y medios digitales|Performance and digital media|行为与数字媒体",
+    "Ru Kim investiga quién tiene el poder de fijar una identidad. La performance, el vídeo y el sonido permiten discutir las categorías que imponen el racismo, el sexismo y la violencia imperial.|Ru Kim asks who has the power to fix an identity. Performance, video and sound challenge categories imposed by racism, sexism and imperial violence.|Ru Kim 追问谁有权界定身份，借行为、录像与声音质疑种族主义、性别歧视和帝国暴力强加的分类。",
+    "https://www.instagram.com/miniexpmind/p/C3lUnzzNNnP/"
+  ],
+  [
+    "VLDP",
+    "MM-006",
+    "Música|Music|音乐",
+    "Vibración Libre de Partículas (VLDP) figura en el programa de MiniEXPANDEDMind junto a las prácticas de imagen digital y sonido reunidas en Murcia.|Vibración Libre de Partículas (VLDP) joined the programme of digital image and sound practices in Murcia.|Vibración Libre de Partículas（VLDP）参与了穆尔西亚的数字影像与声音项目。",
+    "https://www.instagram.com/miniexpmind/p/C3BQGsaI1NX/"
+  ],
+  [
+    "simple and dirty",
+    "MM-006",
+    "DJ set|DJ set|DJ 演出",
+    "La sesión de simple and dirty abrió el programa musical de MiniEXPANDEDMind el 29 de febrero de 2024 en el Cuartel de Artillería.|A DJ set by simple and dirty opened the music programme at the Cuartel de Artillería on 29 February 2024.|2024 年 2 月 29 日，simple and dirty 在 Cuartel de Artillería 带来开幕 DJ 演出。",
+    "https://www.instagram.com/miniexpmind/p/C3BQGsaI1NX/"
+  ],
+  [
+    "Atlas Parlor",
+    "MM-006",
+    "Directo|Live set|现场演出",
+    "El 21 de marzo, tras la última visita guiada, Atlas Parlor propuso una despedida a través del sonido: un directo entre electrónica analógica y digital.|After the final tour on 21 March, Atlas Parlor brought the programme to a close with a live set weaving analogue and digital sound together.|3 月 21 日最后一场导览结束后，Atlas Parlor 以交织模拟与数字声音的现场演出收尾。",
+    "https://www.instagram.com/miniexpmind/p/C4v95fiKPNV/"
+  ],
+  [
+    "Paloma Hurtado",
+    "MM-006",
+    "Comisariado|Curator|策展",
+    "Junto a Diego Lobenal comisarió MiniEXPANDEDMind para The Wrong Biennale. El proyecto enlazó la cultura de internet con una vieja aspiración espiritual: sobrevivir al propio cuerpo.|With Diego Lobenal, Hurtado curated MiniEXPANDEDMind for The Wrong Biennale, tracing an old spiritual ambition through internet culture: to outlive the body.|与 Diego Lobenal 共同为 The Wrong Biennale 策划 MiniEXPANDEDMind，探讨网络文化中超越肉身的古老愿望。",
+    "https://www.instagram.com/miniexpmind/p/C3BQGsaI1NX/"
+  ],
+  [
+    "Pau Torrijos",
+    "MM-002",
+    "Maestro de ceremonias|Master of ceremonies|主持",
+    "Como maestro de ceremonias de La Justa, Pau Torrijos (@brys.vass) medió entre el público y los dos contrincantes, Joel Blanco y Diego Lobenal.|As master of ceremonies at La Justa, Pau Torrijos (@brys.vass) stood between the audience and the two contenders, Joel Blanco and Diego Lobenal.|Pau Torrijos（@brys.vass）主持了 La Justa，连接观众与两位对手 Joel Blanco 和 Diego Lobenal。",
+    "https://www.instagram.com/lacentralbaja/reel/Ddj1r-zs5tQ/"
+  ],
+  [
+    "Euphorigkeit",
+    "MM-002",
+    "Actuación musical|Music performance|音乐演出",
+    "Euphorigkeit actuó en el intermedio de La Justa, la acción de Joel Blanco que inauguró MiniMoto Gallery en La Central Baja el 3 de octubre de 2026.|Euphorigkeit performed at the interval of La Justa, Joel Blanco’s action opening MiniMoto Gallery at La Central Baja on 3 October 2026.|2026 年 10 月 3 日，Euphorigkeit 在 Joel Blanco 的 La Justa 中场演出，为 MiniMoto Gallery 在 La Central Baja 的开幕助阵。",
+    "https://www.instagram.com/lacentralbaja/reel/Ddj1r-zs5tQ/"
+  ]
+];
+  for(const [name,id,role,bio,url] of credits){
+    artists.push({name,role:local(role),bio:local(bio),relation:id==='MM-002'?'La Justa':'MiniEXPANDEDMind',projects:[id],focus:[],url});
+  }
+  const diego=artists.find(a=>a.name==='Diego Lobenal');
+  Object.assign(diego,{
+    projects:['MM-006','MM-001','MM-002'],relation:'2024–2026',
+    role:L('Artista y comisario','Artist and curator','艺术家及策展人'),
+    bio:L('Comisarió MiniEXPANDEDMind con Paloma Hurtado y acompañó la residencia de Andrea Angulo y Jose Casas en Blanca como comisario. En La Justa se enfrentó a Joel Blanco e incorporó su acción Escarnio público.','Co-curated MiniEXPANDEDMind with Paloma Hurtado and worked with Andrea Angulo and Jose Casas as curator in Blanca. In La Justa he faced Joel Blanco and performed Escarnio público.','与 Paloma Hurtado 共同策划 MiniEXPANDEDMind，并担任 Andrea Angulo 和 Jose Casas 在布兰卡驻留项目的策展人。在 La Justa 中与 Joel Blanco 交锋，表演 Escarnio público。')
+  });
+  const links={'MM-001':1,'MM-005':0,'MM-002':4};
+  for(const a of artists){
+    const id=a.projects[0];
+    if(!a.url && sources[links[id]])a.url='https://www.instagram.com/'+sources[links[id]][0]+'/';
+    if(id==='MM-001')a.relation='Centro Párraga';
+    if(id==='MM-005')a.relation='Pintura por aspersión';
+    if(id==='MM-002')a.relation='La Justa';
+  }
+  artists.sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'}));
+  function participantDirectory(){
+    const host=document.querySelector('.artist-lines');
+    if(!host) return;
+    const hint=host.querySelector('.mm-intro');
+    host.replaceChildren();
+    if(hint) host.append(hint);
+    const tools=document.createElement('div');
+    tools.className='mm-find';
+    const input=document.createElement('input'), count=document.createElement('output');
+    input.type='search';
+    input.placeholder=L('Buscar por nombre, proyecto o función','Search by name, project or role','搜索姓名、项目或角色');
+    input.setAttribute('aria-label',input.placeholder);
+    tools.append(input,count); host.append(tools);
+    const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const entries=artists.map(a=>{
+      const b=document.createElement('button');
+      b.type='button'; b.dataset.openArtists='';
+      b.innerHTML='<span>'+a.name+'</span><small>'+a.role+' · '+a.relation+'</small><b aria-hidden="true">↗</b>';
+      host.append(b);
+      return [b,clean([a.name,a.role,a.relation,a.bio,...a.projects.map(id=>projectById(id)?.title)].join(' '))];
+    });
+    input.oninput=()=>{
+      let n=0;
+      for(const [b,key] of entries){
+        b.hidden=!clean(input.value.trim()).split(/\s+/).every(w=>key.includes(w));
+        if(!b.hidden)n++;
+      }
+      count.textContent=n+' / '+entries.length;
+    };
+    input.oninput();
+    const css=document.createElement('style');
+    css.textContent='.artist-lines button[hidden]{display:none!important}.mm-find{display:flex;align-items:center;gap:1em;padding:1rem 0;border-bottom:1px solid currentColor}.mm-find input{flex:1;min-width:0;background:transparent;color:inherit;font:inherit;border:0;padding:8px 0}.mm-find output{font:13px monospace;white-space:nowrap}.artist-lines [data-open-artists] small{overflow-wrap:anywhere}';
+    document.head.append(css);
+  }
+
   function projectById(id) {
     return typeof projects !== "undefined" ? projects.find(project => project.id === id) : null;
   }
@@ -551,12 +713,14 @@
           <p>${artist.role}</p>
         </header>
         <div class="artist-entry-professional-copy">
-          <p>${artist.bio}</p>
+          <p>${artist.bio}${artist.url ? '<a target="_blank" rel="noopener" href="'+artist.url+'">'+L('Publicación original','Original post','原始发布')+' ↗</a>':''}</p>
           <div class="artist-entry-focus">${artist.focus.map(item => `<span>${item}</span>`).join("")}</div>
           <div class="artist-entry-projects">${projectButtons}</div>
           <a href="https://mail.google.com/mail/u/?authuser=minimoto.studio@gmail.com&view=cm&fs=1&to=minimoto.studio@gmail.com&su=${subject}">${copy.artistInfo}</a>
         </div>
       `;
+      const mail=article.querySelector('a[href^="https://mail.google.com"]');
+      if(mail)article.prepend(mail);
       root.append(article);
     });
 
@@ -586,6 +750,7 @@
     setupFilters();
     watchProjectDialog();
     renderProfessionalArtists();
+    participantDirectory();
     setupArtistOpeners();
   }
 
