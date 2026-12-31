@@ -14,7 +14,7 @@
  const pages=[toggle,people,archive].filter(Boolean)
  const number=i=>String(i+1).padStart(2,'0')
  const work=id=>projects.find(p=>p.id===id)
- function row(label,sub,src,link){
+ function row(label,sub,src,link,key){
   const i=rows.children.length,wrap=make('div','mm-unit'),btn=make(link?'a':'button','mm-line')
   if(link)btn.href=link
   const txt=make('span','mm-name',label)
@@ -24,7 +24,7 @@
   function show(){
    if(wrap.classList.contains('mm-active'))return
    rows.querySelector('.mm-active')?.classList.remove('mm-active');wrap.classList.add('mm-active')
-   img.src=src;cap.textContent=number(i)+' / '+label
+   img.dataset.mmKey=key||'';img.src=files[key]||src;img.alt=files[key]?meta[key].caption:label;cap.textContent=files[key]?img.alt:number(i)+' / '+label
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{clipPath:'inset(0 0 90% 0)'},{clipPath:'inset(0)'}],{duration:270,easing:'ease-out'})
   }
   btn.onpointerenter=show;btn.onfocus=show;if(!i)show()
@@ -87,6 +87,108 @@
   }
   input.oninput=refresh;refresh()
  }
+ const files={},meta={},profiles={}
+ const group=tr('Vista de sala','Installation view','展览现场'),program=tr('Programa','Programme','活动海报'),doc=tr('Registro de la acción','Performance documentation','表演现场')
+ const add=(id,key,caption,names=[])=>{
+   meta[key]={id,caption}
+   for(const name of names)profiles[name]=key
+ }
+ const mind='MM-006',just='MM-002',juan='MM-005',par='MM-001'
+ const artistsByCard=['Gala Bannana','Andreas Palfinger','Danny Choi','Lena Kuzmich','Melle Nieling','Sima Kim','Jo Ahyung','Cymoonv','Ru Kim']
+ const pieces=['','Hybrid Exoskeleton III-F','','Screensaver','Operating Room','','','i luv the way you care about my gardens (2022)','']
+ artistsByCard.forEach((name,i)=>{
+  const n=[4,9,0,5,7,8,null,2,3][i]
+  add(mind,n===null?'res_5':'r2_'+n,[name,pieces[i],n===null?tr('Imagen de perfil','Profile image','个人资料图'):'MiniEXPANDEDMind'].filter(Boolean).join(' · '))
+ })
+ artistsByCard.forEach((name,i)=>add(mind,'art_'+i,name+' · '+tr('Ficha de artista','Artist card','艺术家卡片')+' · MiniEXPANDEDMind',[name]))
+ add(mind,'feed_6','MiniEXPANDEDMind · '+program,['simple and dirty'])
+ add(mind,'feed_5','Virtualidad en expansión · '+program,['VLDP'])
+ add(mind,'feed_1','MiniEXPANDEDMind · '+tr('Visita guiada','Guided tour','导览'),['Paloma Hurtado'])
+ add(mind,'feed_0','Atlas Parlor · '+tr('Clausura','Closing event','闭幕活动'),['Atlas Parlor'])
+ ;[22,0,7,21,3,10,23,20].forEach((n,i)=>add(just,'just_'+n,'La Justa · '+doc+' '+number(i)+' · José Flores',[({22:'Joel Blanco',21:'Diego Lobenal',20:'Euphorigkeit',3:'Pau Torrijos'})[n]].filter(Boolean)))
+ ;[14,9,0,6,7,18,3].forEach((n,i)=>{
+  const who=n===14?'':[9,6,18].includes(n)?'Andrea Angulo':'Jose Casas'
+  add(par,'parr_'+n,[who,'Centro Párraga',group+' '+number(i)].filter(Boolean).join(' · '),[0,9].includes(n)?[who]:[])
+ })
+ add(juan,'juan_6','Pintura por aspersión · '+tr('Partitura','Score','乐谱')+' · Joaquín Ruiz',['Juan Sánchez'])
+ add(juan,'juan_3','Pintura por aspersión · '+group+' · Joaquín Ruiz',['Cristina Luna Rodríguez'])
+ add(juan,'juan_5','Pintura por aspersión · '+tr('Activación','Activation','互动现场')+' · Joaquín Ruiz')
+ const style=make('style','',`
+ .artist-lines [data-open-artists] span:first-child{display:flex;align-items:center;gap:clamp(8px,1vw,20px)}
+ .artist-lines img.mm-thumb{position:static;width:clamp(38px,5vw,76px);height:auto;aspect-ratio:1;object-fit:contain;flex:none;margin:5px 0}
+ #mm-panel[data-mode="1"] .mm-split>figure img{object-fit:contain}
+ #mm-panel .mm-bio .mm-photo{display:block;width:100%;padding:0 0 1em;text-align:left;font:12px/1.45 monospace;color:inherit;background:none;border:0;cursor:zoom-in}
+ #mm-panel .mm-photo img{display:block;position:static;width:100%;height:auto;max-height:34vh;object-fit:contain;object-position:left;margin-bottom:8px}
+ .mm-route{display:block;color:inherit;text-decoration:none;font:12px/1.4 monospace;margin:20px 0}
+ .mm-route img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:8px}
+ .mm-route:hover,.mm-route:focus-visible{text-decoration:underline}
+ .mm-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:2vw 4vw}
+ @media(max-width:640px){.mm-strip{grid-template-columns:1fr}}
+ `)
+ document.head.append(style)
+ const live=typeof projects!=='undefined'
+ function photo(key,cls){
+  const pic=make('img',cls);pic.alt=cls==='mm-thumb'?'':meta[key].caption;pic.dataset.mmKey=key
+  if(files[key])pic.src=files[key];else pic.hidden=true
+  return pic
+ }
+ function jump(id,key){
+   const p=work(id);openProject(p)
+   activeImageIndex=Math.max(0,p.images.findIndex(x=>x.key===key||x.src===key));renderDialogImage()
+ }
+ function route(key,title){
+   const a=make('a','mm-route');a.href='./index.html#'+meta[key].id
+   a.append(photo(key,''),make('span','',title+' ↗'))
+   if(live)a.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();jump(meta[key].id,key)}}
+   return a
+ }
+ const strip=make('div','mm-strip')
+ ;[['juan_5','Pintura por aspersión · Joaquín Ruiz'],['just_22','La Justa · José Flores'],['parr_14','Andrea Angulo × Jose Casas · Centro Párraga']].forEach(([key,title],i)=>{
+  const a=route(key,title)
+  if(live)strip.append(a);else document.querySelectorAll('.about-principle')[i]?.append(a)
+ })
+ if(live){
+  q('.about-home')?.before(strip)
+  document.querySelectorAll('.artist-lines [data-open-artists] span:first-child').forEach(el=>{
+   const key=profiles[el.textContent.trim()];if(key)el.prepend(photo(key,'mm-thumb'))
+  })
+  document.querySelectorAll('.hero-visual img,.material-strip img').forEach(pic=>{
+   pic.tabIndex=0;pic.setAttribute('role','button');pic.style.cursor='zoom-in'
+   pic.onclick=()=>jump(juan,pic.getAttribute('src'))
+   pic.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pic.click()}}
+  })
+  work(just).status='La Justa · 03.10.2026'
+  const stamp=q('[data-project-id="MM-002"] .project-head span:nth-child(2)')
+  if(stamp)stamp.textContent=work(just).status
+  const socials=[['C3BQGsaI1NX',program],['C4d6g3rKVy6',tr('Visita guiada','Guided tour','导览')],['C4v95fiKPNV','Atlas Parlor']]
+  work(mind).body+='<p>'+socials.map(([code,label],i)=>'<a target="_blank" rel="noopener" href="https://www.instagram.com/miniexpmind/'+(i===1?'reel':'p')+'/'+code+'/">'+label+' ↗</a>').join(' · ')+'</p>'
+  if(projects.some(p=>'#'+p.id===location.hash))jump(location.hash.slice(1),'')
+ }
+ async function loadPhotos(pack){
+  const response=await fetch('./assets/'+pack+'.json')
+  if(!response.ok)return
+  const batch=await response.json();Object.assign(files,batch)
+  document.querySelectorAll('[data-mm-key]').forEach(pic=>{
+   const key=pic.dataset.mmKey
+   if(batch[key]){pic.src=batch[key];pic.hidden=false;if(pic===img){pic.alt=meta[key].caption;cap.textContent=pic.alt}}
+  })
+  if(!live)return
+  for(const p of projects){
+   const extra=Object.keys(meta).filter(k=>batch[k]&&(meta[k].id===p.id||
+    (p.id===par+'/A'&&meta[k].caption.startsWith('Andrea Angulo'))||
+    (p.id===par+'/B'&&meta[k].caption.startsWith('Jose Casas'))))
+    .map(key=>({key,src:files[key],alt:meta[key].caption,caption:meta[key].caption}))
+   if(!extra.length)continue
+   const current=activeProject===p?p.images[activeImageIndex]:null
+   if(p.id===just){
+    p.images.unshift(...extra)
+    const cover=q('[data-project-id="MM-002"] img')
+    if(cover){cover.src=extra[0].src;cover.alt=extra[0].alt}
+   }else p.images.push(...extra)
+   if(current){activeImageIndex=p.images.indexOf(current);renderDialogImage()}
+  }
+ }
+ ;(live?['ediciones','justa','parraga','programa','obras']:['justa','parraga','programa']).forEach(pack=>loadPhotos(pack).catch(console.error))
  const home=q('.artist-lines')
  if(home&&home.querySelector('.mm-find'))directory(home,home.querySelectorAll('[data-open-artists]'),home.querySelector('.mm-find'))
  function display(k,selected){
@@ -112,8 +214,21 @@
     const name=article.querySelector('h3').textContent
     const ids=Array.from(article.querySelectorAll('[data-artist-project]'))
     const project=work(ids.at(-1)?.dataset.artistProject)
-    const btn=row(name,article.querySelector('header p').textContent+'  /  '+(project?.title||'MiniMoto'),project?.images[0].src||covers[2])
+    const btn=row(name,article.querySelector('header p').textContent+'  /  '+(project?.title||'MiniMoto'),project?.images[0].src||covers[2],null,profiles[name])
     const bio=make('div','mm-bio');bio.hidden=true;bio.id='mm-bio-'+i
+    const key=profiles[name]
+    if(key){
+     const preview=make('button','mm-photo')
+     preview.append(photo(key,''),make('span','',meta[key].caption+' ↗'))
+     preview.onclick=()=>{
+      const y=rows.scrollTop
+      panel.close();jump(meta[key].id,key)
+      q('#project-dialog').addEventListener('close',()=>{
+       panel.showModal();toggle.setAttribute('aria-expanded','true');rows.scrollTop=y;preview.focus({preventScroll:true})
+      },{once:true})
+     }
+     bio.append(preview)
+    }
     bio.append(article.querySelector('.artist-entry-professional-copy p').cloneNode(true))
     ids.forEach(old=>{
      const go=make('button','',old.textContent+' →')
@@ -127,7 +242,7 @@
      }
      bio.append(go)
     })
-    const contact=article.querySelector('a').cloneNode(true);contact.textContent=contact.textContent.replace('↗','→');bio.append(contact);btn.after(bio)
+    const contact=Array.from(article.querySelectorAll('a')).at(-1).cloneNode(true);contact.textContent=contact.textContent.replace('↗','→');bio.append(contact);btn.after(bio)
     btn.setAttribute('aria-controls',bio.id);btn.setAttribute('aria-expanded','false')
     btn.lastChild.textContent='+'
     btn.onclick=()=>{
