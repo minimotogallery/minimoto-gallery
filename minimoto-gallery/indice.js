@@ -137,7 +137,7 @@
    activeImageIndex=Math.max(0,p.images.findIndex(x=>x.key===key||x.src===key));renderDialogImage()
  }
  function route(key,title){
-   const a=make('a','mm-route');a.href='./index.html#'+meta[key].id
+   const a=make('a','mm-route');a.href='./index.html?foto='+key+'#'+meta[key].id
    a.append(photo(key,''),make('span','',title+' ↗'))
    if(live)a.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();jump(meta[key].id,key)}}
    return a
@@ -164,6 +164,7 @@
   work(mind).body+='<p>'+socials.map(([code,label],i)=>'<a target="_blank" rel="noopener" href="https://www.instagram.com/miniexpmind/'+(i===1?'reel':'p')+'/'+code+'/">'+label+' ↗</a>').join(' · ')+'</p>'
   if(projects.some(p=>'#'+p.id===location.hash))jump(location.hash.slice(1),'')
  }
+ const linkedKey=new URLSearchParams(location.search).get('foto')
  async function loadPhotos(pack){
   const response=await fetch('./assets/'+pack+'.json')
   if(!response.ok)return
@@ -185,7 +186,7 @@
     const cover=q('[data-project-id="MM-002"] img')
     if(cover){cover.src=extra[0].src;cover.alt=extra[0].alt}
    }else p.images.push(...extra)
-   if(current){activeImageIndex=p.images.indexOf(current);renderDialogImage()}
+   if(current){const linked=p.images.findIndex(x=>x.key===(linkedKey||'just_22'));activeImageIndex=(location.hash==='#'+p.id&&current===p.images.find(x=>!x.key)&&linked>=0)?linked:p.images.indexOf(current);renderDialogImage()}
   }
  }
  ;(live?['ediciones','justa','parraga','programa','obras']:['justa','parraga','programa']).forEach(pack=>loadPhotos(pack).catch(console.error))
